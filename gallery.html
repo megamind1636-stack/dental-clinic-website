@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | [CLINIC NAME] – [CITY]</title>
+  <meta name="description" content="View before & after smile transformations, clinic photos and team photos at [CLINIC NAME] in [CITY].">
+  <meta name="keywords" content="dental before after, smile transformation gallery, dental clinic photos [city]">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Gallery | [CLINIC NAME]">
+  <meta property="og:description" content="View before & after smile transformations, clinic photos and team photos at [CLINIC NAME] in [CITY].">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Gallery-specific styles */
+    .page-header {
+      background: linear-gradient(135deg, var(--primary, #1a6fc4) 0%, var(--primary-dark, #0f4d8a) 100%);
+      color: #fff;
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .page-header p {
+      font-size: 1.125rem;
+      opacity: 0.9;
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+    .breadcrumb {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      opacity: 0.85;
+      flex-wrap: wrap;
+    }
+    .breadcrumb a { color: #fff; text-decoration: underline; }
+    .breadcrumb span { opacity: 0.7; }
+
+    /* Section layout helpers */
+    .section { padding: 80px 0; }
+    .section-grey { background: #f7f9fb; padding: 80px 0; }
+    .section-bg { background: linear-gradient(135deg, #eaf2fb 0%, #f0f7ee 100%); padding: 80px 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Section header */
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-tag {
+      display: inline-block;
+      background: var(--accent, #e8f4fd);
+      color: var(--primary, #1a6fc4);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: #1a2340;
+      margin-bottom: 14px;
+    }
+    .section-header p {
+      max-width: 580px;
+      margin: 0 auto;
+      color: #4a5568;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* Alert info */
+    .alert-info {
+      background: #e8f4fd;
+      border-left: 4px solid var(--primary, #1a6fc4);
+      color: #1a3a5c;
+      border-radius: 6px;
+      padding: 14px 20px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      max-width: 860px;
+      margin: 0 auto 40px;
+    }
+
+    /* Before & After grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Before/After card */
+    .ba-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .ba-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    }
+    .ba-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .ba-images img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .ba-divider {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #fff;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+    .ba-label {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 4px;
+      z-index: 2;
+    }
+    .ba-label.before {
+      left: 10px;
+      background: rgba(80,80,80,0.78);
+    }
+    .ba-label.after {
+      right: 10px;
+      background: rgba(26,111,196,0.85);
+    }
+    .ba-body {
+      padding: 18px 20px 20px;
+    }
+    .badge-accent {
+      display: inline-block;
+      background: #fef3cd;
+      color: #7a5200;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .ba-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a2340;
+      margin-bottom: 6px;
+    }
+    .ba-body p {
+      font-size: 0.9rem;
+      color: #4a5568;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Clinic gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #d0dce8;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .gallery-item:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
+    .gallery-item.span-2 { grid-column: span 2; }
+    @media (max-width: 900px) {
+      .gallery-item.span-2 { grid-column: span 1; }
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-item.span-2 img { height: 280px; }
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(10,25,50,0.72) 0%, transparent 100%);
+      padding: 24px 16px 14px;
+    }
+    .gallery-overlay span {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Team grid */
+    .team-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .team-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .team-gallery-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    }
+    .team-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .team-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+    .team-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .team-card-body {
+      padding: 16px 14px 18px;
+    }
+    .team-card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a2340;
+      margin-bottom: 4px;
+    }
+    .team-card-body p {
+      font-size: 0.82rem;
+      color: #1a6fc4;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Social CTA section */
+    .social-cta { text-align: center; }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 28px 0 24px;
+      flex-wrap: wrap;
+    }
+    .social-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .social-link-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+    .social-link-btn.instagram {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+    }
+    .social-link-btn.facebook {
+      background: #1877f2;
+      color: #fff;
+    }
+    .follow-btn {
+      display: inline-block;
+      background: var(--primary, #1a6fc4);
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(26,111,196,0.28);
+    }
+    .follow-btn:hover {
+      background: #0f4d8a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,111,196,0.35);
+    }
+
+    /* CTA Strip */
+    .cta-strip {
+      background: linear-gradient(135deg, var(--primary, #1a6fc4) 0%, #0f4d8a 100%);
+      color: #fff;
+      padding: 64px 0;
+      text-align: center;
+    }
+    .cta-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .cta-strip p {
+      font-size: 1rem;
+      opacity: 0.9;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+    .cta-strip-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--primary, #1a6fc4);
+      padding: 13px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.16); }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.7);
+      padding: 11px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Floating buttons */
+    .float-btn-group {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+    .float-wa, .float-call {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #25d366;
+      color: #fff;
+      padding: 12px 18px 12px 14px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .float-call { background: var(--primary, #1a6fc4); box-shadow: 0 4px 18px rgba(26,111,196,0.35); }
+    .float-wa:hover, .float-call:hover { transform: translateY(-2px); }
+    .float-label { font-size: 0.82rem; font-weight: 600; }
+
+    /* Cookie banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #1a2340;
+      color: #e2e8f0;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      z-index: 1100;
+      font-size: 0.875rem;
+      box-shadow: 0 -2px 16px rgba(0,0,0,0.18);
+    }
+    .cookie-banner a { color: #63b3ed; }
+    .cookie-actions { display: flex; gap: 10px; }
+    .cookie-accept, .cookie-decline {
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+    }
+    .cookie-accept { background: #1a6fc4; color: #fff; }
+    .cookie-decline { background: transparent; color: #a0aec0; border: 1px solid #4a5568; }
+
+    /* Emergency bar */
+    .emergency-bar {
+      background: #c0392b;
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .emergency-bar a { color: #fff; font-weight: 700; text-decoration: underline; }
+
+    /* Nav */
+    .nav {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo { height: 40px; }
+    .nav-brand-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1a2340;
+    }
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #1a2340;
+      border-radius: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li a {
+      display: block;
+      padding: 8px 12px;
+      color: #2d3748;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links li a:hover, .nav-links li a.active {
+      color: #1a6fc4;
+      background: #eaf2fb;
+    }
+    .btn-primary {
+      background: #1a6fc4 !important;
+      color: #fff !important;
+      border-radius: 50px !important;
+      padding: 9px 20px !important;
+    }
+    .btn-primary:hover { background: #0f4d8a !important; }
+    .btn-sm { font-size: 0.85rem !important; }
+    @media (max-width: 900px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 12px 20px 20px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links li a { padding: 10px 14px; }
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a2340;
+      color: #a0aec0;
+      padding: 60px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      padding-bottom: 48px;
+    }
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .footer-logo-img { height: 36px; }
+    .footer-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .footer p { font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .footer-social-link:hover { background: rgba(255,255,255,0.18); }
+    .footer h4 {
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 8px; }
+    .footer-links a {
+      color: #a0aec0;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #63b3ed; }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.875rem;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .footer-contact-item a { color: #a0aec0; text-decoration: none; transition: color 0.2s; }
+    .footer-contact-item a:hover { color: #63b3ed; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.825rem;
+      color: #718096;
+    }
+    .footer-bottom a { color: #718096; text-decoration: none; transition: color 0.2s; }
+    .footer-bottom a:hover { color: #a0aec0; }
+  </style>
+</head>
+<body>
+
+<!-- Emergency Bar -->
+<div class="emergency-bar">
+  <span>&#128680; Dental Emergency? Call Now:</span>
+  <a href="tel:+91XXXXXXXXXX">+91 [EMERGENCY PHONE]</a>
+  <span>&nbsp;|&nbsp; Available 24/7</span>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="images/logo.svg" alt="[CLINIC NAME]" class="nav-logo" onerror="this.style.display='none'">
+      <span class="nav-brand-text">[CLINIC NAME]</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="patient-info.html">Patient Info</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="blog.html">Health Tips</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="booking.html" class="btn btn-primary btn-sm">Book Appointment</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- SECTION 1: Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Our Gallery</h1>
+      <p>Real smiles, real transformations. See our work and our clinic.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>&rsaquo;</span>
+        <span aria-current="page">Gallery</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Before & After -->
+  <section class="section" id="before-after">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Smile Transformations</div>
+        <h2>Before &amp; After</h2>
+        <p>Witness the life-changing results our patients experience through advanced cosmetic and restorative dental treatments.</p>
+      </div>
+
+      <div class="alert-info">
+        <strong>Important Notice:</strong> Results may vary. Cosmetic dental outcomes depend on individual factors including oral health, lifestyle and treatment compliance. All images are shown with patient consent. Please consult our dentist for a personalised assessment.
+      </div>
+
+      <div class="grid-2">
+
+        <!-- Card 1: Smile Design -->
+        <div class="ba-card">
+          <div class="ba-images">
+            <img src="images/gallery1.jpg" alt="Smile Design – Before" loading="lazy">
+            <img src="images/gallery2.jpg" alt="Smile Design – After" loading="lazy">
+            <div class="ba-divider"></div>
+            <span class="ba-label before">Before</span>
+            <span class="ba-label after">After</span>
+          </div>
+          <div class="ba-body">
+            <span class="badge-accent">Before &amp; After</span>
+            <h3>Smile Design</h3>
+            <p>Complete smile makeover combining teeth whitening, reshaping and bonding for a naturally radiant, symmetrical smile.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Teeth Whitening -->
+        <div class="ba-card">
+          <div class="ba-images">
+            <img src="images/gallery3.jpg" alt="Teeth Whitening – Before" loading="lazy">
+            <img src="images/gallery4.jpg" alt="Teeth Whitening – After" loading="lazy">
+            <div class="ba-divider"></div>
+            <span class="ba-label before">Before</span>
+            <span class="ba-label after">After</span>
+          </div>
+          <div class="ba-body">
+            <span class="badge-accent">Before &amp; After</span>
+            <h3>Teeth Whitening</h3>
+            <p>Professional laser teeth whitening achieving up to 8 shades brighter results in a single 60-minute session.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Veneer Placement -->
+        <div class="ba-card">
+          <div class="ba-images">
+            <img src="images/gallery5.jpg" alt="Veneer Placement – Before" loading="lazy">
+            <img src="images/about.jpg" alt="Veneer Placement – After" loading="lazy">
+            <div class="ba-divider"></div>
+            <span class="ba-label before">Before</span>
+            <span class="ba-label after">After</span>
+          </div>
+          <div class="ba-body">
+            <span class="badge-accent">Before &amp; After</span>
+            <h3>Veneer Placement</h3>
+            <p>Ultra-thin porcelain veneers correcting chips, gaps and discolouration for a flawless Hollywood smile.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Orthodontic Treatment -->
+        <div class="ba-card">
+          <div class="ba-images">
+            <img src="images/about2.jpg" alt="Orthodontic Treatment – Before" loading="lazy">
+            <img src="images/gallery1.jpg" alt="Orthodontic Treatment – After" loading="lazy">
+            <div class="ba-divider"></div>
+            <span class="ba-label before">Before</span>
+            <span class="ba-label after">After</span>
+          </div>
+          <div class="ba-body">
+            <span class="badge-accent">Before &amp; After</span>
+            <h3>Orthodontic Treatment</h3>
+            <p>Clear aligner therapy straightening crowded and misaligned teeth over 12 months for a perfectly aligned bite.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Clinic Photos -->
+  <section class="section-grey" id="clinic-photos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Our Modern Clinic</div>
+        <h2>State-of-the-Art Facilities</h2>
+        <p>Our clinic is designed to provide a calm, comfortable and completely sterile environment. Every treatment room is equipped with the latest digital dental technology, and our sterilisation protocols exceed the highest international standards.</p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <!-- Reception – span 2 -->
+        <div class="gallery-item span-2">
+          <img src="images/clinic1.jpg" alt="Reception and Waiting Area at [CLINIC NAME]" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Reception &amp; Waiting Area</span>
+          </div>
+        </div>
+
+        <!-- Treatment Room -->
+        <div class="gallery-item">
+          <img src="images/clinic2.jpg" alt="Treatment Room at [CLINIC NAME]" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Treatment Room</span>
+          </div>
+        </div>
+
+        <!-- Digital Imaging Suite -->
+        <div class="gallery-item">
+          <img src="images/clinic3.jpg" alt="Digital Imaging Suite at [CLINIC NAME]" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Digital Imaging Suite</span>
+          </div>
+        </div>
+
+        <!-- Sterilisation – span 2 -->
+        <div class="gallery-item span-2">
+          <img src="images/clinic4.jpg" alt="Sterilisation Area at [CLINIC NAME]" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Sterilisation Area</span>
+          </div>
+        </div>
+
+        <!-- Consultation Room -->
+        <div class="gallery-item">
+          <img src="images/booking.jpg" alt="Consultation Room at [CLINIC NAME]" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Consultation Room</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Team Photos -->
+  <section class="section" id="team-photos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Our Experts</div>
+        <h2>Meet the Team</h2>
+        <p>Our experienced and compassionate dental team is dedicated to making every visit comfortable, safe and rewarding for every patient.</p>
+      </div>
+
+      <div class="team-gallery-grid">
+
+        <div class="team-card">
+          <img src="images/team1.jpg" alt="Dr. [DOCTOR NAME]" loading="lazy">
+          <div class="team-card-body">
+            <h3>Dr. [DOCTOR NAME]</h3>
+            <p>Principal Dentist &amp; Smile Designer</p>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="images/team2.jpg" alt="Dr. [ASSOCIATE 1]" loading="lazy">
+          <div class="team-card-body">
+            <h3>Dr. [ASSOCIATE 1]</h3>
+            <p>Orthodontist &amp; Implant Specialist</p>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="images/team3.jpg" alt="Dr. [ASSOCIATE 2]" loading="lazy">
+          <div class="team-card-body">
+            <h3>Dr. [ASSOCIATE 2]</h3>
+            <p>Periodontist &amp; Oral Surgeon</p>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <img src="images/team4.jpg" alt="Dr. [ASSOCIATE 3]" loading="lazy">
+          <div class="team-card-body">
+            <h3>Dr. [ASSOCIATE 3]</h3>
+            <p>Paediatric &amp; Preventive Dentist</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Social Media CTA -->
+  <section class="section-bg" id="social-media">
+    <div class="container">
+      <div class="section-header social-cta">
+        <div class="section-tag">Stay Connected</div>
+        <h2>Follow Us on Social Media</h2>
+        <p>Stay updated with our latest smile transformations, oral health tips and clinic news. Join our growing community of happy, healthy smiles.</p>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="social-links">
+          <a href="[INSTAGRAM URL]" class="social-link-btn instagram" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagram
+          </a>
+          <a href="[FACEBOOK URL]" class="social-link-btn facebook" target="_blank" rel="noopener" aria-label="Follow us on Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+        </div>
+        <a href="https://instagram.com/[INSTAGRAM_HANDLE]" class="follow-btn" target="_blank" rel="noopener">
+          Follow @[INSTAGRAM_HANDLE]
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CTA Strip -->
+  <section class="cta-strip">
+    <div class="container">
+      <h2>Ready to Transform Your Smile?</h2>
+      <p>Book a free consultation today and let our expert team create your personalised smile plan.</p>
+      <div class="cta-strip-btns">
+        <a href="booking.html" class="btn-white">Book Appointment</a>
+        <a href="tel:+91XXXXXXXXXX" class="btn-outline-white">Call Us Now</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo.svg" alt="[CLINIC NAME]" class="footer-logo-img" onerror="this.style.display='none'">
+          <span class="footer-logo-text">[CLINIC NAME]</span>
+        </div>
+        <p>Your trusted dental care partner in [CITY]. Gentle, professional care for the whole family.</p>
+        <div class="footer-social">
+          <a href="[INSTAGRAM URL]" class="footer-social-link" aria-label="Instagram" target="_blank">&#128247;</a>
+          <a href="[FACEBOOK URL]" class="footer-social-link" aria-label="Facebook" target="_blank">f</a>
+          <a href="https://wa.me/91XXXXXXXXXX" class="footer-social-link" aria-label="WhatsApp" target="_blank">&#128172;</a>
+          <a href="[YOUTUBE URL]" class="footer-social-link" aria-label="YouTube" target="_blank">&#9654;</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="patient-info.html">Patient Info</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">Health Tips</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Services</h4>
+        <ul class="footer-links">
+          <li><a href="services.html#general">General Dentistry</a></li>
+          <li><a href="services.html#cosmetic">Cosmetic Dentistry</a></li>
+          <li><a href="services.html#ortho">Orthodontics</a></li>
+          <li><a href="services.html#implants">Dental Implants</a></li>
+          <li><a href="services.html#rct">Root Canal</a></li>
+          <li><a href="services.html#emergency">Emergency Care</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">&#128205; <span>[CLINIC ADDRESS], [CITY], [STATE] &#8211; [PIN CODE]</span></div>
+        <div class="footer-contact-item">&#128222; <a href="tel:+91XXXXXXXXXX">+91 [PHONE NUMBER]</a></div>
+        <div class="footer-contact-item">&#128241; <a href="tel:+91XXXXXXXXXX">+91 [EMERGENCY] (Emergency)</a></div>
+        <div class="footer-contact-item">&#9993;&#65039; <a href="mailto:[EMAIL]">[EMAIL]</a></div>
+        <div class="footer-contact-item">&#128336; <span>Mon&#8211;Sat: 9:00 AM &#8211; 8:00 PM</span></div>
+        <div class="footer-contact-item">&#128680; <span>Sunday: Emergency only</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&#169; 2025 [CLINIC NAME]. All rights reserved.</span>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="booking.html">Book Appointment</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="float-btn-group">
+  <a href="https://wa.me/91XXXXXXXXXX?text=Hello%2C+I+would+like+to+book+an+appointment." class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <span class="float-label">WhatsApp Us</span>&#128172;
+  </a>
+  <a href="tel:+91XXXXXXXXXX" class="float-call" aria-label="Call Now">
+    <span class="float-label">Call Now</span>&#128222;
+  </a>
+</div>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookieBanner">
+  <p>We use cookies to enhance your experience. Read our <a href="privacy.html">Privacy Policy</a>.</p>
+  <div class="cookie-actions">
+    <button class="cookie-accept" id="cookieAccept">Accept All</button>
+    <button class="cookie-decline" id="cookieDecline">Decline</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Nav toggle
+  (function() {
+    var toggle = document.getElementById('navToggle');
+    var links  = document.getElementById('navLinks');
+    if (toggle && links) {
+      toggle.addEventListener('click', function() {
+        links.classList.toggle('open');
+      });
+    }
+  })();
+
+  // Cookie banner
+  (function() {
+    var banner  = document.getElementById('cookieBanner');
+    var accept  = document.getElementById('cookieAccept');
+    var decline = document.getElementById('cookieDecline');
+    if (!banner) return;
+    if (localStorage.getItem('cookieConsent')) {
+      banner.style.display = 'none';
+      return;
+    }
+    if (accept) {
+      accept.addEventListener('click', function() {
+        localStorage.setItem('cookieConsent', 'accepted');
+        banner.style.display = 'none';
+      });
+    }
+    if (decline) {
+      decline.addEventListener('click', function() {
+        localStorage.setItem('cookieConsent', 'declined');
+        banner.style.display = 'none';
+      });
+    }
+  })();
+</script>
+</body>
+</html>
